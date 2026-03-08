@@ -1,0 +1,1022 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Pixy";
+  src: url("/fonts/PIXY.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+html, body, #root { overflow-x: hidden; }
+
+.font-pixy {
+  font-family: "Pixy", sans-serif;
+}
+
+.gradient-border {
+  background: conic-gradient(
+    from 0deg,
+    #F7941D 9%,
+    #D36AAA 22%,
+    #C357EA 28%,
+    #BE5FEB 31%,
+    #9E99F4 44%,
+    #82CBFC 49%,
+    #78DFFF 51%,
+    #B275EE 76%,
+    #F7941D 100%
+  );
+  border-radius: 1rem; 
+}
+
+.popoutgradient {
+  background: linear-gradient(
+    to bottom, 
+    #D36AAA 25%,
+    #C357EA 45%,
+    #BE5FEB 100%,
+  );
+}
+
+.gradient-gold-border {
+  background: conic-gradient(
+    from 0deg,
+    #fff9db 0%,     /* lightest gold */
+    #ffeb99 15%,    /* pale gold */
+    #fcd34d 35%,    /* soft gold (Tailwind's yellow-300) */
+    #fbbf24 50%,    /* medium gold (Tailwind's yellow-400) */
+    #f59e0b 70%,    /* rich gold (Tailwind's yellow-500) */
+    #d97706 85%,    /* deeper gold (yellow-600) */
+    #b45309 100%    /* dark gold/burnished */
+  );
+  border-radius: 1rem;
+}
+
+.polygon-hexagon {
+    clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+}
+
+.filter-container::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  bottom: 0;
+  left: 0;
+  background: #e5e7eb;
+}
+
+.trizopoad {
+  clip-path: path('M10,0 Q0,0 0,10 L0,100 L100,100 L80,0 Z');
+}
+
+.trizopoad2 {
+    clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+}
+
+.connectToPlay {
+ clip-path: polygon(51% 76%, 100% 80%, 100% 98%, 63% 100%, 41% 100%, 0 98%, 0 81%);
+}
+
+.popout {
+  clip-path: polygon(0 0%, 100% 0, 94% 100%, 5% 100%);
+}
+
+.custom-clip {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 23% 100%);
+}
+.custom-clip2 {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 7% 100%);
+}
+
+.custom-border {
+   background: conic-gradient(
+    from 220deg,
+    #F7941D 4%,
+    #D36AAA 20%,
+    #C357EA 28%,
+    #BE5FEB 35%,
+    #B275EE 44%,
+    #9E99F4 56%,
+    #82CBFC 70%,
+    #78DFFF 75%,
+    #F7941D 100%
+  );
+  padding: 10px 10px 10px 15px;
+  border-radius: 0px 20px 20px 0px;
+}
+
+.custom-border-mobile {
+   background: conic-gradient(
+    from 220deg,
+    #F7941D 4%,
+    #D36AAA 20%,
+    #C357EA 28%,
+    #BE5FEB 35%,
+    #B275EE 44%,
+    #9E99F4 56%,
+    #82CBFC 70%,
+    #78DFFF 75%,
+    #F7941D 100%
+  );
+  padding: 3px 3px 3px 6px;
+  border-radius: 0px 20px 20px 0px;
+}
+.custom-border-tab {
+   background: conic-gradient(
+    from 220deg,
+    #F7941D 4%,
+    #D36AAA 20%,
+    #C357EA 28%,
+    #BE5FEB 35%,
+    #B275EE 44%,
+    #9E99F4 56%,
+    #82CBFC 70%,
+    #78DFFF 75%,
+    #F7941D 100%
+  );
+  padding: 5px 5px 5px 10px;
+  border-radius: 0px 20px 20px 0px;
+}
+
+.tab1 {
+clip-path: polygon(0 0, 85% 0, 100% 100%, 0 100%);
+}
+
+.tab1-border {
+  padding: 10px 10px 10px 15px;
+  border-radius: 0px 0px 0px 0px;
+}
+
+.tab2 {
+  clip-path: polygon(15% 0, 82% 0, 94% 100%, 6% 100%);
+}
+
+.tab2-border {
+  padding: 10px 12px 10px 100px;
+  border-radius: 0px 0px 0px 0px;
+}
+
+.tab2-border::after {
+  content: '';
+  position: absolute;
+  bottom: px;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  background: black;
+  border-top-right-radius: 40px;
+  z-index: 2;
+}
+
+/* scrollbar.css */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 16px; 
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #0f1e2e; 
+  border-radius: 4px;
+  padding: 2px; 
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+   background: linear-gradient(
+    to right,
+    #ffd79f 0%,
+    #fff8e1 50%,
+    #ffd79f 100%
+  );
+  border-radius: 6px;
+  margin: 2px;
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.6),
+    0 0 2px rgba(0, 0, 0, 0.5);
+  border: 3px solid transparent;
+  background-clip: padding-box;
+  cursor: pointer;
+}
+
+.custom-scrollbar-mobile::-webkit-scrollbar {
+  width: 8px;
+  height: 4px;
+}
+
+.custom-scrollbar-mobile::-webkit-scrollbar-track {
+  background: #0f1e2e; 
+  border-radius: 4px;
+  padding: 2px; 
+}
+
+.custom-scrollbar-mobile::-webkit-scrollbar-thumb {
+   background: linear-gradient(
+    to right,
+    #ffd79f 0%,
+    #fff8e1 50%,
+    #ffd79f 100%
+  );
+  border-radius: 4px;
+  margin: 2px;
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.6),
+    0 0 2px rgba(0, 0, 0, 0.5);
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  cursor: pointer;
+}
+
+.custom-scrollbar2::-webkit-scrollbar {
+  width: 12px;
+}
+
+.custom-scrollbar2::-webkit-scrollbar-track {
+  background: transparent;
+  position: relative;
+}
+
+.custom-scrollbar2::-webkit-scrollbar-track:vertical {
+  background: linear-gradient(to right, transparent 0%, transparent 25%,  #0f1e2e 40%, #0f1e2e 60%, transparent 85%, transparent 100%);
+  border-radius: 6px;
+}
+
+.custom-scrollbar2::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    to right,
+    #ffd79f 0%,  
+    #fff8e1 50%,  
+    #ffd79f 100%  
+  );
+  border-radius: 6px;
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.4),  
+    0 0 2px rgba(0, 0, 0, 0.3);              
+  cursor: pointer;
+}
+
+.custom-scrollbar2-mobile::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar2-mobile::-webkit-scrollbar-track {
+  background: transparent;
+  position: relative;
+}
+
+.custom-scrollbar2-mobile::-webkit-scrollbar-track:vertical {
+  background: linear-gradient(to right, transparent 0%, transparent 25%,  #0f1e2e 40%, #0f1e2e 60%, transparent 85%, transparent 100%);
+  border-radius: 2px;
+}
+
+.custom-scrollbar2-mobile::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    to right,
+    #ffd79f 0%,  
+    #fff8e1 50%,  
+    #ffd79f 100%  
+  );
+  border-radius: 2px;
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.4),  
+    0 0 2px rgba(0, 0, 0, 0.3);              
+  cursor: pointer;
+}
+
+.bribetab1 {
+clip-path: polygon(0 0, 96% 0, 100% 100%, 0% 100%);
+border-radius: 10px 20px 0px 0px;
+}
+
+.bribetab1-border {
+  padding: 10px 10px 10px 15px;
+  border-radius: 10px 20px 0px 0px;
+}
+.bribetab1-mobile {
+clip-path: polygon(0 0, 96% 0, 100% 100%, 0% 100%);
+border-radius: 10px 15px 0px 0px;
+}
+
+.bribetab1-border-mobile {
+  padding: 10px 10px 10px 10px;
+  border-radius: 10px 15px 0px 0px;
+}
+.bribetab1-tab {
+clip-path: polygon(0 0, 96% 0, 100% 100%, 0% 100%);
+border-radius: 8px 15px 0px 0px;
+}
+
+.bribetab1-border-tab {
+  padding: 10px 10px 10px 10px;
+  border-radius: 8px 15px 0px 0px;
+}
+
+.bribetab1-desktop {
+clip-path: polygon(0 0, 96% 0, 100% 100%, 0% 100%);
+border-radius: 10px 22px 0px 0px;
+}
+
+.bribetab1-border-destop {
+  padding: 10px 10px 10px 15px;
+  border-radius: 10px 22px 0px 0px;
+}
+
+.bribetab2 {
+clip-path: polygon(5% 0,95% 0, 100% 100%, 0% 100%);
+border-radius: 20px 20px 0px 0px;
+}
+.bribetab2-desktop {
+clip-path: polygon(5% 0,95% 0, 100% 100%, 0% 100%);
+border-radius: 25px 25px 0px 0px;
+}
+.bribetab2-mobile {
+clip-path: polygon(9% 0, 88% 0, 100% 100%, 0 100%);
+border-radius: 18px 22px 0px 0px;
+}
+.bribetab2-big {
+clip-path: polygon(5% 0,95% 0, 100% 100%, 0% 100%);
+border-radius: 15px 15px 0px 0px;
+}
+.bribetab2-tab {
+clip-path: polygon(5% 0,95% 0, 100% 100%, 0% 100%);
+border-radius: 14px 14px 0px 0px;
+}
+
+.bribetab2-border {
+  border-radius: 30px 30px 0px 0px;
+}
+
+.custom-slider {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 12px;
+  background: linear-gradient(
+    to bottom,
+    #dcdcdc 0%,
+    #c0c0c0 25%,
+    #b6b6b6 50%,
+    #c2c2c2 75%,
+    #dcdcdc 100%
+  );
+  border-radius: 9999px;
+  box-shadow:
+    inset 0 1px 3px rgba(255, 255, 255, 0.6),
+    inset 0 -1px 3px rgba(0, 0, 0, 0.2),
+    0 2px 6px rgba(0, 0, 0, 0.25);
+  outline: none;
+  transition: background 450ms ease-in;
+}
+
+.custom-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 32px;
+  width: 32px;
+  border-radius: 50%;
+  background: linear-gradient(
+    to bottom right,
+    #f7941d 9%,
+    #d36aaa 22%,
+    #c357ea 28%,
+    #be5feb 31%,
+    #b275ee 36%,
+    #82cbfc 69%,
+    #78dfff 81%
+  );
+  cursor: pointer;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.4);
+  margin-top: -3px; 
+}
+
+.custom-slider::-moz-range-track {
+  height: 8px;
+  background: #d1d5db;
+  border-radius: 9999px;
+}
+
+.custom-slider::-moz-range-thumb {
+  height: 32px;
+  width: 32px;
+  border-radius: 50%;
+  background: linear-gradient(
+    to bottom right,
+    #f7941d 9%,
+    #d36aaa 22%,
+    #c357ea 28%,
+    #be5feb 31%,
+    #b275ee 36%,
+    #9e909f 42%,
+    #82cbfc 49%,
+    #78dfff 51%
+  );
+  cursor: pointer;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.4);
+}
+
+.custom-slider::-ms-track {
+  height: 8px;
+  background: transparent;
+  border-color: transparent;
+  color: transparent;
+}
+
+.custom-slider-mobile {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  background: linear-gradient(
+    to bottom,
+    #dcdcdc 0%,
+    #c0c0c0 25%,
+    #b6b6b6 50%,
+    #c2c2c2 75%,
+    #dcdcdc 100%
+  );
+  border-radius: 9999px;
+  box-shadow:
+    inset 0 1px 3px rgba(255, 255, 255, 0.6),
+    inset 0 -1px 3px rgba(0, 0, 0, 0.2),
+    0 2px 6px rgba(0, 0, 0, 0.25);
+  outline: none;
+  transition: background 450ms ease-in;
+}
+
+.custom-slider-mobile::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  background: linear-gradient(
+    to bottom right,
+    #f7941d 9%,
+    #d36aaa 22%,
+    #c357ea 28%,
+    #be5feb 31%,
+    #b275ee 36%,
+    #82cbfc 69%,
+    #78dfff 81%
+  );
+  cursor: pointer;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.4);
+  margin-top: -1px; 
+}
+
+.custom-slider-mobile::-moz-range-track {
+  height: 8px;
+  background: #d1d5db;
+  border-radius: 9999px;
+}
+
+.custom-slider-mobile::-moz-range-thumb {
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  background: linear-gradient(
+    to bottom right,
+    #f7941d 9%,
+    #d36aaa 22%,
+    #c357ea 28%,
+    #be5feb 31%,
+    #b275ee 36%,
+    #9e909f 42%,
+    #82cbfc 49%,
+    #78dfff 51%
+  );
+  cursor: pointer;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.4);
+}
+
+.custom-slider-mobile::-ms-track {
+  height: 8px;
+  background: transparent;
+  border-color: transparent;
+  color: transparent;
+}
+
+.gradient-bg {
+  background: linear-gradient(
+    to bottom,
+    #05daff11 0%,
+    #25e4ce79 40%,
+    #25e4ce52 50%,
+    #20d2c938 54%
+  );
+}
+
+.vsTab1 {
+clip-path: polygon(0 0, 92% 0, 100% 100%, 0 100%);
+}
+.vsTab2 {
+clip-path: polygon(0 0, 100% 0, 100% 100%, 8% 100%);
+}
+
+.starburst {
+  position: relative;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffcc, #0a0a0a00 80%, #00000000 100%);
+  box-shadow: 0 0 40px 10px rgba(255, 255, 200, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: blur(0.4px);
+}
+
+.beam {
+  position: absolute;
+  width: 6px;
+  height: 500%;
+  background: linear-gradient(to bottom, transparent, rgba(255, 255, 150, 0.582), transparent);
+}
+.beam2 {
+  position: absolute;
+  width: 2px;
+  height: 300%;
+  background: linear-gradient(to bottom, transparent, rgba(255, 255, 150, 0.582), transparent);
+}
+.beam3 {
+  position: absolute;
+  width: 2px;
+  height: 150%;
+  background: linear-gradient(to bottom, transparent, rgba(255, 255, 150, 0.582), transparent);
+}
+
+.rotate-0 { transform: rotate(0deg); }
+.rotate-45 { transform: rotate(-10deg); }
+.rotate-90 { transform: rotate(40deg); }
+
+.battleControl {
+  clip-path: polygon(0 0, 100% 0%, 87% 100%, 0% 100%);
+}
+
+.battleControlBorder {
+  background: linear-gradient(to right, #FFFCF1 44%, #E1A61E 97%);
+}
+.battleYou {
+  clip-path: polygon(0 0, 100% 0%, 90% 100%, 0% 100%);
+}
+
+.battleYouBorder {
+  background: linear-gradient(to right, #fffcf121 44%, #E1A61E 97%);
+}
+.battleOpponent {
+  clip-path: polygon(10% 0%, 100% 0%, 100% 100%, 0% 100%);
+}
+
+.battleOpponentBorder {
+  background: linear-gradient(to right,  #E1A61E 20% , #fffcf131 67%);
+}
+
+.you-background{
+  background: linear-gradient(
+  to right,
+  #49bad900 0%,
+  #44c6d754 16%,
+  #42cdd767 29%,
+  #3FD3D6 51%,
+  #3CDAD5 78%
+);
+}
+.opponent-background{
+ background: linear-gradient(
+  to right,
+  #F15A29 15%,
+  #8D442F 48%,
+  #3c3333d5 63%,
+  #272e3488 84%,
+  #202d354f 91%
+);
+}
+
+.battleTabs {
+  clip-path: polygon(0 0, 100% 0%, 100% 100%, 10% 100%);
+}
+.battleTabsInside {
+  clip-path: polygon(0 0, 100% 0%, 100% 100%, 10% 100%);
+}
+
+.battleTabsBorder {
+  background: linear-gradient(to right, #fffcf1ab 44%, #fffcf1 97%);
+}
+
+.battleInactiveTabsBorder {
+ background: linear-gradient(to right, #fffcf1ec 44%, #E1A61E 97%);
+}
+
+.custom-slider2 {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 4px;
+  background: #18EDED;
+  border-radius: 9999px;
+  box-shadow:
+    inset 0 1px 3px rgba(255, 255, 255, 0.6),
+    inset 0 -1px 3px rgba(0, 0, 0, 0.2),
+    0 2px 6px rgba(0, 0, 0, 0.25);
+  outline: none;
+  transition: background 450ms ease-in;
+}
+
+.custom-slider2::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  border: 1px solid rgb(241, 219, 16);
+  background: #b63232;
+  cursor: pointer;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.4);
+}
+
+.custom-slider2::-moz-range-track {
+  height: 8px;
+  background: #d1d5db;
+  border-radius: 9999px;
+}
+
+.custom-slider2::-moz-range-thumb {
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  border: 1px solid rgb(241, 219, 16);
+  background: #b63232;
+  cursor: pointer;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.4);
+}
+
+.custom-slider2::-ms-track {
+  height: 8px;
+  background: transparent;
+  border-color: transparent;
+  color: transparent;
+}
+
+.custom-slider2-mobile {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 2px;
+  background: #18EDED;
+  border-radius: 9999px;
+  box-shadow:
+    inset 0 1px 3px rgba(255, 255, 255, 0.6),
+    inset 0 -1px 3px rgba(0, 0, 0, 0.2),
+    0 2px 6px rgba(0, 0, 0, 0.25);
+  outline: none;
+  transition: background 450ms ease-in;
+}
+
+.custom-slider2-mobile::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 6px;
+  width: 6px;
+  border-radius: 50%;
+  border: 1px solid rgb(241, 219, 16);
+  background: #b63232;
+  cursor: pointer;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.4);
+}
+
+.custom-slider2-mobile::-moz-range-track {
+  height: 8px;
+  background: #d1d5db;
+  border-radius: 9999px;
+}
+
+.custom-slider2-mobile::-moz-range-thumb {
+  height: 6px;
+  width: 6px;
+  border-radius: 50%;
+  border: 1px solid rgb(241, 219, 16);
+  background: #b63232;
+  cursor: pointer;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.4);
+}
+
+.custom-slider2-mobile::-ms-track {
+  height: 8px;
+  background: transparent;
+  border-color: transparent;
+  color: transparent;
+}
+
+.battleYou2 {
+  clip-path: polygon(0 0, 100% 0%, 99.5% 100%, 0% 100%);
+}
+
+.battleYou2Border {
+  background: linear-gradient(to right, #fffcf10c 44%, #fffcf1b9 97%);
+}
+
+.battleOpponent2 {
+  clip-path: polygon(0.5% 0%, 100% 0%, 100% 100%, 0% 100%);
+}
+
+.battleOpponent2Border {
+ background: linear-gradient(to left, #fffcf10c 44%, #fffcf1b9 97%);
+}
+
+.parrellogram{
+  clip-path: polygon(15% 0%, 100% 0%, 85% 100%, 0% 100%);
+}
+
+.parrellogramBorder {
+ background: black
+}
+
+.battleModalBorder {
+ background: linear-gradient(to left, #fffcf1f5 44%, #E1A61E 97%);
+}
+
+.phase1-clip {
+  clip-path: polygon(0 0, 0% 100%, 100% 0);
+}
+.phase1-image-clip {
+  clip-path: polygon(0.5% 0.5%, 0.5% 97%, 97.5% 0.5%);
+}
+.phase2-clip {
+clip-path: polygon(100% 100%, 0% 100%, 100% 0);
+}
+.phase2-image-clip {
+clip-path: polygon(99.5% 99.5%, 2.5% 99.5%, 99.5% 2.5%);
+}
+
+.custom-scrollbar3::-webkit-scrollbar {
+  width: 1px; 
+  height: 1px !important;
+}
+
+.custom-scrollbar3::-webkit-scrollbar-track {
+  background: transparent;  
+}
+
+.custom-scrollbar3::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
+.custom-scrollbar4::-webkit-scrollbar {
+  width: 4px; 
+  height: 6px !important;
+  background-color: transparent
+}
+
+.custom-scrollbar4::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar4::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.205); 
+  height: 10px; 
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); } 
+}
+
+.marquee {
+  overflow: hidden;      
+  position: relative;
+  white-space: nowrap;
+}
+
+.marquee-content {
+  display: inline-flex;
+  animation: marquee 15s linear infinite;
+}
+
+.light-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: fit;
+  background: transparent;
+}
+
+.light-source {
+  position: relative;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, #ffffffa1 30%, #FFDA7D 50%, #ff98fa 70%);
+  box-shadow: 
+    0 0 60px 30px rgba(244, 125, 255, 0.719),
+    0 0 100px 60px rgba(255, 229, 152, 0.3),
+    0 0 140px 90px rgba(61, 80, 87, 0.2);
+  animation: pulse 4s infinite ease-in-out;
+}
+
+.light-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255, 255, 255) 30%, rgba(246, 152, 255, 0.719) 50%);
+  filter: blur(10px);
+  animation: glow 4s infinite alternate;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 
+      0 0 60px 30px rgba(255, 125, 238, 0.788),
+      0 0 100px 60px rgba(255, 229, 152, 0.3),
+      0 0 140px 90px rgba(61, 80, 87, 0.2);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 
+      0 0 70px 35px rgba(225, 125, 255, 0.801),
+      0 0 120px 70px rgba(255, 229, 152, 0.4),
+      0 0 160px 100px rgba(61, 80, 87, 0.3);
+  }
+}
+
+@keyframes glow {
+  0% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+.custom-scrollbar3::-webkit-scrollbar {
+  width: 12px;
+  height: 4px;
+}
+
+.custom-scrollbar3::-webkit-scrollbar-track {
+  background: #100f58d0; 
+  border-radius: 0px;
+  padding: 2px; 
+}
+
+.custom-scrollbar3::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    to right,
+    #ffd79f 0%,
+    #fff8e1 50%,
+    #ffd79f 100%
+  );
+  border-radius: 4px;
+  margin: 2px;
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.6),
+    0 0 2px rgba(0, 0, 0, 0.5);
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  cursor: pointer;
+}
+
+.custom-scrollbar3-mobile::-webkit-scrollbar {
+  width: 6px;
+  height: 4px;
+}
+
+.custom-scrollbar3-mobile::-webkit-scrollbar-track {
+  background: #17497e; 
+  border-radius: 0px;
+  padding: 2px; 
+}
+
+.custom-scrollbar3-mobile::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    to right,
+    #ffd79f 0%,
+    #fff8e1 50%,
+    #ffd79f 100%
+  );
+  border-radius: 4px;
+  margin: 2px;
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.6),
+    0 0 2px rgba(0, 0, 0, 0.5);
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  cursor: pointer;
+}
+
+.modal-overlay{
+  clip-path: polygon(12% 0, 100% 0, 100% 100%, 0% 100%);
+}
+
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #000000a8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  backdrop-filter: blur(5px);
+}
+
+.progress-container {
+  width: 100%;
+  height: 8px;
+  background-color: rgba(221, 221, 221, 0.3);
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #4cc9f0, #4361ee);
+  transition: width 0.3s ease;
+  border-radius: 10px;
+  position: relative;
+}
+
+.progress-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 0, 0, 0.4),
+    transparent
+  );
+  animation: shimmer 0.5s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.progress-container {
+  animation: pulse 1s infinite;
+}
+
+/* you already have pulse keyframes above — this overrides with same name if both exist */
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(76, 202, 240, 0.692); }
+  70% { box-shadow: 0 0 0 10px rgba(76, 202, 240, 0.575); }
+  100% { box-shadow: 0 0 0 0 rgba(76, 201, 240, 0); } 
+}
+
+/* =======================================================================
+   ✅ FIX PATCH FOR BattleArenaModal (ONLY fixes cut-left/right + mobile scroll)
+   Requirements:
+   1) Add class "battle-modal-root" to modal wrapper:
+      <div className="battle-modal-root fixed inset-0 ...">
+   2) Carousels already have "no-scrollbar" class and touch-action in JSX.
+   ======================================================================= */
+
+   @media (max-width: 768px) and (orientation: portrait) {
+    /* prevent clipping due to overflow hidden + rotate */
+    .battle-modal-root {
+      overflow: visible !important;
+    }
+  
+    /* keep same size, only re-center rotation */
+    .rotate-on-portrait {
+      position: absolute !important;
+      left: 50% !important;
+      top: 50% !important;
+      transform: translate(-50%, -50%) rotate(90deg) !important;
+      transform-origin: center center !important;
+  
+      width: 45svh !important;
+      height: 100svw !important;
+  
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+  
+      overflow: visible !important;
+    }
+
+  /* small inset so frame never hides left/right */
+  .rotate-on-portrait .arena-frame {
+    width: calc(100svh - 12px) !important;
+    height: calc(100svw - 12px) !important;
+    max-width: calc(100svh - 12px) !important;
+    max-height: calc(100svw - 12px) !important;
+  }
+
+  /* allow touch pan inside scroll containers */
+  .rotate-on-portrait .no-scrollbar {
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+  }
+}
+
+/* Helps horizontal scrollers work even with global overflow-x hidden */
+.no-scrollbar {
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Optional but safe:
+   If any parent accidentally sets pointer-events/gesture blocking, keep carousel interactive. */
+.no-scrollbar[style*="touch-action"] {
+  touch-action: pan-x;
+}
